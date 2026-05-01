@@ -60,9 +60,6 @@ _patchelf_configure = repository_rule(
     },
 )
 
-# Public alias for module extension use
-patchelf_configure_repo_rule = _patchelf_configure
-
 def patchelf_configure(version):
     _patchelf_configure(
         name = "com_github_rules_patchelf_config",

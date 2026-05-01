@@ -2,26 +2,29 @@
 =patchelf= is a binary that the Nix community has developed in order to modify ELF binary files.
 This enables workflows that Nix requires, since it's placing shared objects in unusual places.
 ** Installation
-Add the following to your =MODULE.bazel= file:
+Since I haven't set up github releases / CI yet ont this repo, you have to clone into your source tree / use =git_repository= to actually schlep this into your bazel build.
 
 #+begin_src python
-bazel_dep(name = "rules_patchelf", version = "0.1.0")
+local_repository( # or git_repository
+    name = "com_github_rules_patchelf",
+    path = "bazel/rules/rules_patchelf",
+)
 
-# Configure patchelf
-patchelf_config_ext = use_extension("@rules_patchelf//:patchelf_config_extension.bzl", "patchelf_config_extension")
-patchelf_config_ext.config(
+load("@com_github_rules_patchelf//:patchelf_configure.bzl", "patchelf_configure")
+
+patchelf_configure(
     version = "0.18.0",
 )
-use_repo(patchelf_config_ext, "com_github_rules_patchelf_config")
 
-patchelf_dependencies_ext = use_extension("@rules_patchelf//:patchelf_dependencies_extension.bzl", "patchelf_dependencies_extension")
-use_repo(patchelf_dependencies_ext, "com_github_rules_patchelf_binary")
+load("@com_github_rules_patchelf//:patchelf_dependencies.bzl", "patchelf_dependencies")
+
+patchelf_dependencies()
 
 register_toolchains(
-    "@rules_patchelf//:patchelf_toolchain",
+    "@com_github_rules_patchelf//:patchelf_toolchain",  # This toolchain is build-host specific
 )
-#+end_src
 
+#+end_src
 ** Motivation
 The tool is broadly useful outside of the Nix community, and this is a =bazel= rule that allows users to interact with it in a bazel-native C/C++ build.
 ** Use Cases
@@ -54,3 +57,7 @@ patchelf(
     command = "--set-rpath '$ORIGIN' libdepends.so"
 )
 #+end_src
+** Gotchas
+I haven't figured out a nice way to make the =DEBUG= error around =sha256='s not being included in the =http_archive= in =patchelf_dependencies=. Suggestions as to how this should work would be good.
+
+This repo also doen't have a LICENCE yet, soon to be a oss liscence
