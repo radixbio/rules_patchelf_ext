@@ -1,0 +1,19 @@
+module(
+    name = "rules_patchelf",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.18")
+
+# Import repos from patchelf extension (configured in root MODULE.bazel for monorepo builds)
+patchelf_config_ext = use_extension("//:patchelf_config_extension.bzl", "patchelf_config_extension")
+use_repo(patchelf_config_ext, "com_github_rules_patchelf_config")
+
+patchelf_dependencies_ext = use_extension("//:patchelf_dependencies_extension.bzl", "patchelf_dependencies_extension")
+use_repo(patchelf_dependencies_ext, "com_github_rules_patchelf_binary")
+
+register_toolchains(
+    "//:patchelf_toolchain",
+)

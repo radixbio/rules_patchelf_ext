@@ -24,7 +24,7 @@ patchelf_toolchain = rule(
 )
 
 def _patchelf_impl(ctx):
-    patchelf = ctx.toolchains["@com_github_rules_patchelf//:toolchain_type"].patchelf.patchelf_binary
+    patchelf = ctx.toolchains["@rules_patchelf//:toolchain_type"].patchelf.patchelf_binary
     file = ctx.file.obj
     cmd = ctx.attr.command
 
@@ -62,5 +62,5 @@ patchelf = rule(
         "command": attr.string(),
         "output": attr.string(),  # TODO: should this be mandatory since otherwise it's in-place?
     },
-    toolchains = ["@com_github_rules_patchelf//:toolchain_type"],
+    toolchains = ["@rules_patchelf//:toolchain_type"],
 )
