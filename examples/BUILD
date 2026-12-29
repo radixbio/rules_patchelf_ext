@@ -36,22 +36,22 @@ cc_import(
 cc_binary(
     name = "patchelf_main",
     srcs = ["patchelf_main.c"],
-    deps = [":patchelf_lib_a"],
     target_compatible_with = ["@platforms//os:linux"],
+    deps = [":patchelf_lib_a"],
 )
 
 patchelf(
     name = "patchelf_main_replaced",
-    obj = ":patchelf_main",
     command = "--replace-needed libpatchelf_lib_a.so libpatchelf_lib_b.so",
+    obj = ":patchelf_main",
     output = "patchelf_main_replaced",
     target_compatible_with = ["@platforms//os:linux"],
 )
 
 patchelf(
     name = "patchelf_main_rpath",
-    obj = ":patchelf_main_replaced",
     command = "--set-rpath $ORIGIN",  # note: no quotes around $ORIGIN
+    obj = ":patchelf_main_replaced",
     output = "patchelf_main_rpath",
     target_compatible_with = ["@platforms//os:linux"],
 )
@@ -124,8 +124,8 @@ cc_library(
 cc_binary(
     name = "main",
     srcs = ["main.cc"],
-    deps = [":link_with_me_first"],
     linkstatic = False,
+    deps = [":link_with_me_first"],
 )
 
 # $ ldd bazel-bin/external/com_github_rules_patchelf/examples/main_patched
@@ -133,11 +133,11 @@ cc_binary(
 #         libpatchelf_link_with_me.so => not found
 patchelf(
     name = "main_patched",
-    obj = ":main",
     command = "--replace-needed libexternal_Scom_Ugithub_Urules_Upatchelf_Sexamples_Sliblink_Uwith_Ume_Ufirst.so libpatchelf_link_with_me.so",
+    obj = ":main",
     output = "main_patched",
     target_compatible_with = [
-        "@platforms//os:linux"
+        "@platforms//os:linux",
     ],
 )
 
@@ -146,10 +146,10 @@ patchelf(
 #         libpatchelf_link_with_me.so => /home/dhash/radix/code/monorepo/bazel-bin/external/com_github_rules_patchelf/examples/libpatchelf_link_with_me.so (0x000071d1767f3000)
 patchelf(
     name = "main_rpath",
-    obj = ":main_patched",
     command = "--set-rpath $ORIGIN",  # note: the lack of quotes around $ORIGIN
+    obj = ":main_patched",
     output = "main_rpath",
     target_compatible_with = [
-        "@platforms//os:linux"
+        "@platforms//os:linux",
     ],
 )

@@ -5,11 +5,11 @@ This enables workflows that Nix requires, since it's placing shared objects in u
 Add the following to your =MODULE.bazel= file:
 
 #+begin_src python
-bazel_dep(name = "rules_patchelf", version = "0.1.1")
+bazel_dep(name = "rules_patchelf", version = "0.1.2")
 archive_override(
     module_name = "rules_patchelf",
-    strip_prefix = "rules_patchelf_ext-0.1.1",
-    urls = ["https://github.com/radixbio/rules_patchelf_ext/archive/refs/tags/v0.1.1.tar.gz"],
+    strip_prefix = "rules_patchelf_ext-0.1.2",
+    urls = ["https://github.com/radixbio/rules_patchelf_ext/archive/refs/tags/v0.1.2.tar.gz"],
 )
 
 # Configure patchelf
