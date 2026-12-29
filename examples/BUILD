@@ -73,7 +73,7 @@ sh_test(
     args = [
         "$(location :patchelf_main_replaced)",
         "libpatchelf_lib_b.so",
-        "not found",
+        "'not found'",
     ],
     data = [":patchelf_main_replaced"],
     target_compatible_with = ["@platforms//os:linux"],
@@ -89,7 +89,7 @@ sh_test(
     args = [
         "$(location :patchelf_main_rpath)",
         "libpatchelf_lib_b.so",
-        "!not found",
+        "'!not found'",
     ],
     data = [
         ":libpatchelf_lib_b.so",

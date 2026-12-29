@@ -6,6 +6,11 @@ Add the following to your =MODULE.bazel= file:
 
 #+begin_src python
 bazel_dep(name = "rules_patchelf", version = "0.1.0")
+archive_override(
+    module_name = "rules_patchelf",
+    strip_prefix = "rules_patchelf_ext-0.1.0",
+    urls = ["https://github.com/radixbio/rules_patchelf_ext/archive/refs/tags/v0.1.0.tar.gz"],
+)
 
 # Configure patchelf
 patchelf_config_ext = use_extension("@rules_patchelf//:patchelf_config_extension.bzl", "patchelf_config_extension")

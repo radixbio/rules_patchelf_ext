@@ -44,4 +44,6 @@ cc_binary(
 
 patchelf_dependencies_extension = module_extension(
     implementation = _patchelf_dependencies_extension_impl,
+    os_dependent = True,
+    arch_dependent = True,
 )
